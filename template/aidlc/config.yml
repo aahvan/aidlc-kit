@@ -1,0 +1,80 @@
+# AIDLC configuration — one place for every connection and workflow setting.
+#
+# Secrets are NEVER written here. Use ${VAR} (or ${VAR:-default}) and supply the
+# value through the environment: VS Code prompts for them via .vscode/mcp.json
+# "inputs", or export them in your shell / put them in .env.aidlc (gitignored).
+#
+# Override the file location with AIDLC_CONFIG=/path/to/config.yml.
+
+version: 1
+
+project:
+  name: my-project   # set by install.js from the target package.json
+  # Where each phase writes its artifacts: aidlc-docs/<TICKET>/...
+  artifacts_dir: aidlc-docs
+  # Where Step 6 writes the long-lived technical documentation.
+  documentation_dir: documentation
+  guidelines_dir: aidlc/guidelines
+  templates_dir: aidlc/templates
+
+jira:
+  # Jira Cloud: https://<site>.atlassian.net   Data Center: https://jira.company.com
+  base_url: ${JIRA_BASE_URL}
+  # 3 = Jira Cloud (ADF descriptions). 2 = Jira Server / Data Center.
+  api_version: ${JIRA_API_VERSION:-3}
+  auth:
+    # basic  → Jira Cloud: email + API token (https://id.atlassian.com/manage-profile/security/api-tokens)
+    # bearer → Jira Data Center: personal access token in api_token
+    type: ${JIRA_AUTH_TYPE:-basic}
+    email: ${JIRA_EMAIL}
+    api_token: ${JIRA_API_TOKEN}
+  # Only these project keys may be read. Empty list = any project.
+  allowed_projects: []
+  # Custom field ids differ per Jira site. Find yours with:
+  #   GET {base_url}/rest/api/3/field   (or run the jira_list_fields tool)
+  fields:
+    # If null, acceptance criteria are parsed from the description
+    # (an "Acceptance Criteria" heading, or Given/When/Then lines).
+    acceptance_criteria: ${JIRA_AC_FIELD:-null}
+    story_points: ${JIRA_STORY_POINTS_FIELD:-customfield_10016}
+    epic_link: ${JIRA_EPIC_LINK_FIELD:-customfield_10014}
+    # Any other custom fields to include in the requirement analysis.
+    extra: []
+  include:
+    comments: true
+    max_comments: 20
+    subtasks: true
+    linked_issues: true
+    attachments: true
+  # The agents are read-only on Jira unless this is true (enables jira_add_comment).
+  allow_write: false
+  timeout_ms: 20000
+
+figma:
+  base_url: https://api.figma.com
+  # Personal access token: Figma → Settings → Security → Personal access tokens
+  # (scopes: file_content:read, file_comments:read, library_content:read)
+  access_token: ${FIGMA_ACCESS_TOKEN}
+  # How deep to walk a frame's node tree, and the cap on nodes returned to the model.
+  max_depth: 8
+  max_nodes: 600
+  images:
+    format: png   # png | jpg | svg | pdf
+    scale: 2
+  # Only these file keys may be read. Empty list = any file the token can see.
+  allowed_files: []
+  timeout_ms: 30000
+
+http:
+  retries: 2          # on 429 / 5xx, honouring Retry-After
+  retry_base_ms: 800
+
+workflow:
+  # Phases that stop and wait for the developer's explicit approval.
+  approval_gates: [requirements, design, plan, code, tests, docs]
+  commands:
+    test: npm run test:unit
+    lint: npm run lint
+    typecheck: npm run typecheck
+  # Branch name the developer agent proposes (never creates without approval).
+  branch_pattern: "feature/{ticket}-{slug}"

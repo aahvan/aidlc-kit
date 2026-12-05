@@ -1,0 +1,34 @@
+{
+  // MCP servers for the AIDLC Copilot agents (.github/agents/aidlc-*.agent.md).
+  // Connection settings live in aidlc/config.yml; secrets come from these inputs
+  // (VS Code asks once and stores them securely) or from .env.aidlc.
+  // First run:  npm --prefix aidlc/mcp-servers install
+  "inputs": [
+    { "id": "jira-base-url", "type": "promptString", "description": "Jira URL, e.g. https://your-site.atlassian.net" },
+    { "id": "jira-email", "type": "promptString", "description": "Jira account email (Jira Cloud basic auth)" },
+    { "id": "jira-api-token", "type": "promptString", "description": "Jira API token / personal access token", "password": true },
+    { "id": "figma-token", "type": "promptString", "description": "Figma personal access token", "password": true }
+  ],
+  "servers": {
+    "jira": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/aidlc/mcp-servers/jira/server.js"],
+      "env": {
+        "AIDLC_CONFIG": "${workspaceFolder}/aidlc/config.yml",
+        "JIRA_BASE_URL": "${input:jira-base-url}",
+        "JIRA_EMAIL": "${input:jira-email}",
+        "JIRA_API_TOKEN": "${input:jira-api-token}"
+      }
+    },
+    "figma": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/aidlc/mcp-servers/figma/server.js"],
+      "env": {
+        "AIDLC_CONFIG": "${workspaceFolder}/aidlc/config.yml",
+        "FIGMA_ACCESS_TOKEN": "${input:figma-token}"
+      }
+    }
+  }
+}
