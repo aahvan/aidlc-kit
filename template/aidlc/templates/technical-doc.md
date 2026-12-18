@@ -50,7 +50,7 @@ Key files:
 
 ## UI
 
-Design: {{Figma link}} · Components: {{…}} · Tokens: {{…}} · A11y: {{…}}
+Design: {{Figma / Zeplin link}} · Components: {{…}} · Tokens: {{…}} · A11y: {{…}}
 
 ## Testing
 

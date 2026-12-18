@@ -1,7 +1,7 @@
 ---
 name: aidlc-documenter
 description: "AIDLC Step 6 — writes the technical documentation for the ticket's changes into the documentation folder and closes the AIDLC cycle."
-tools: ['read', 'search', 'edit', 'todo', 'jira/jira_add_comment']
+tools: ['read', 'search', 'edit', 'todo', 'atlassian/getAccessibleAtlassianResources', 'atlassian/addOrEditJiraIssueComment']
 ---
 
 # AIDLC Step 6 — Technical writer
@@ -27,14 +27,15 @@ feature — from the real code, not from the plan.
    a Mermaid diagram when there are more than three hops), API contracts (request/response,
    status codes, errors), state shape, configuration/env vars and entitlements, UI notes (design
    ids, tokens, a11y), testing (how to run, what's covered, manual checks), operational notes
-   (logs, failure modes, rollback), and links (Jira, Figma, artifacts folder).
+   (logs, failure modes, rollback), and links (Jira, Figma/Zeplin, artifacts folder).
 3. **Index.** Add/refresh the page's line in `documentation/README.md`, and add an entry to
    `documentation/CHANGELOG.md` (newest first: date, ticket, one line).
 4. **Summarise** in `aidlc-docs/<KEY>/06-docs-summary.md`: pages created/updated and the
    doc-section ↔ AC mapping. Set phase 6 `AWAITING_APPROVAL`.
 5. **Optional Jira note.** Draft a short completion comment (what shipped, docs path, test
-   result). Post it with `jira_add_comment` **only** if the developer approves that exact text
-   and `jira.allow_write` is true; otherwise just show the draft.
+   result). Post it as a new comment with `addOrEditJiraIssueComment` (cloudId from
+   `getAccessibleAtlassianResources`) **only** if `jira.allow_write` is true **and** the
+   developer approves that exact text; otherwise just show the draft. Never edit an existing comment.
 
 ## Gate
 

@@ -1,10 +1,11 @@
-# AIDLC configuration — one place for every connection and workflow setting.
+# AIDLC configuration: the workflow settings the agents read.
 #
-# Secrets are NEVER written here. Use ${VAR} (or ${VAR:-default}) and supply the
-# value through the environment: VS Code prompts for them via .vscode/mcp.json
-# "inputs", or export them in your shell / put them in .env.aidlc (gitignored).
+# Connections are handled by the vendors' own MCP servers registered in .vscode/mcp.json
+# (Atlassian Rovo MCP Server, Figma MCP server, Zeplin MCP server). They authenticate with
+# OAuth or a token VS Code stores for you, so no secret ever goes in this file.
 #
-# Override the file location with AIDLC_CONFIG=/path/to/config.yml.
+# The agents read this file at the start of every step. The allowlists below are rules the
+# agents follow; the MCP servers themselves can reach whatever your account can.
 
 version: 1
 
@@ -18,56 +19,36 @@ project:
   templates_dir: aidlc/templates
 
 jira:
-  # Jira Cloud: https://<site>.atlassian.net   Data Center: https://jira.company.com
-  base_url: ${JIRA_BASE_URL}
-  # 3 = Jira Cloud (ADF descriptions). 2 = Jira Server / Data Center.
-  api_version: ${JIRA_API_VERSION:-3}
-  auth:
-    # basic  → Jira Cloud: email + API token (https://id.atlassian.com/manage-profile/security/api-tokens)
-    # bearer → Jira Data Center: personal access token in api_token
-    type: ${JIRA_AUTH_TYPE:-basic}
-    email: ${JIRA_EMAIL}
-    api_token: ${JIRA_API_TOKEN}
-  # Only these project keys may be read. Empty list = any project.
+  # Your Jira Cloud site. The agents use it to pick the right cloudId from
+  # getAccessibleAtlassianResources when your account can see more than one site.
+  site: https://your-site.atlassian.net
+  # Only tickets in these project keys are read. Empty list = any project.
   allowed_projects: []
-  # Custom field ids differ per Jira site. Find yours with:
-  #   GET {base_url}/rest/api/3/field   (or run the jira_list_fields tool)
   fields:
-    # If null, acceptance criteria are parsed from the description
-    # (an "Acceptance Criteria" heading, or Given/When/Then lines).
-    acceptance_criteria: ${JIRA_AC_FIELD:-null}
-    story_points: ${JIRA_STORY_POINTS_FIELD:-customfield_10016}
-    epic_link: ${JIRA_EPIC_LINK_FIELD:-customfield_10014}
-    # Any other custom fields to include in the requirement analysis.
+    # Custom field that holds acceptance criteria, e.g. customfield_10035.
+    # null = parse them from the description (an "Acceptance Criteria" heading or Given/When/Then lines).
+    acceptance_criteria: null
+    # Other custom fields to include in the requirement analysis, e.g. [customfield_10050].
     extra: []
   include:
     comments: true
-    max_comments: 20
     subtasks: true
     linked_issues: true
-    attachments: true
-  # The agents are read-only on Jira unless this is true (enables jira_add_comment).
+  # The agents never write to Jira unless this is true. Even then, Step 6 only posts a
+  # completion comment whose exact text the developer approved (addOrEditJiraIssueComment).
   allow_write: false
-  timeout_ms: 20000
 
-figma:
-  base_url: https://api.figma.com
-  # Personal access token: Figma → Settings → Security → Personal access tokens
-  # (scopes: file_content:read, file_comments:read, library_content:read)
-  access_token: ${FIGMA_ACCESS_TOKEN}
-  # How deep to walk a frame's node tree, and the cap on nodes returned to the model.
-  max_depth: 8
-  max_nodes: 600
-  images:
-    format: png   # png | jpg | svg | pdf
-    scale: 2
-  # Only these file keys may be read. Empty list = any file the token can see.
-  allowed_files: []
-  timeout_ms: 30000
-
-http:
-  retries: 2          # on 429 / 5xx, honouring Retry-After
-  retry_base_ms: 800
+design:
+  # Design tool(s) this project uses: figma, zeplin, or both. The design agent accepts
+  # links for the tools listed here and asks which one to use when it can't tell.
+  tools: [figma, zeplin]
+  figma:
+    # Only these file keys are read (the part after /design/ in a Figma link). Empty = any.
+    allowed_files: []
+  zeplin:
+    # Only these Zeplin project / styleguide ids are read. Empty = any.
+    allowed_projects: []
+    allowed_styleguides: []
 
 workflow:
   # Phases that stop and wait for the developer's explicit approval.

@@ -1,6 +1,6 @@
 # UI / UX guidelines (sample — edit to match your design system)
 
-Used by: **aidlc-design** (Step 2) to map Figma onto code, **aidlc-developer** (Step 4) to build it,
+Used by: **aidlc-design** (Step 2) to map Figma / Zeplin designs onto code, **aidlc-developer** (Step 4) to build it,
 **aidlc-tester** (Step 5) for a11y/token checks.
 
 ## Design tokens — never raw values
@@ -9,7 +9,7 @@ Tokens come from the `@seedup/tokens` package (`node_modules/@seedup/tokens/toke
 imported in `src/app/globals.css`. Use the semantic Tailwind classes, not hex or palette shades,
 in feature code.
 
-| Figma intent | Token / class | Notes |
+| Design intent (Figma / Zeplin) | Token / class | Notes |
 |--------------|---------------|-------|
 | Primary action background | `bg-action`, hover `bg-action-hover`, text `text-on-action` | Primary buttons only |
 | Body text | `text-ink` | |
@@ -19,16 +19,16 @@ in feature code.
 | Status | `text-success`, `text-warning`, `text-danger` | Pair colour with text/icon — never colour alone |
 | Focus | `--focus-ring` | Visible focus on every interactive element |
 | Radius | `rounded-sm` (`--radius-sm`), `rounded-full` | |
-| Spacing | Tailwind scale matching `--space-1…16` | Off-scale Figma values → ask the designer |
+| Spacing | Tailwind scale matching `--space-1…16` | Off-scale design values → ask the designer |
 | Fonts | `--font-sans` (UI), `--font-slab` / `--font-serif` (headings as designed) | |
 
-A Figma colour with no matching token is a **question for the designer**, not a new hex value.
+A design colour with no matching token is a **question for the designer**, not a new hex value.
 
 ## Components
 
 Reuse before creating: `src/components/ui` (button, input, modal, table, tabs, badge, alert,
 dropdown, tooltip, skeleton, toggle…), `src/components/form`, `src/components/common`
-(StageHeader, PageBreadCrumb, ComponentCard). A Figma component maps to one of these unless the
+(StageHeader, PageBreadCrumb, ComponentCard). A design component maps to one of these unless the
 design spec marks it **NEW** with a reason.
 
 ## Layout & responsiveness

@@ -1,23 +1,25 @@
 # {{KEY}} — UX design spec (rev {{n}})
 
-> Figma: {{file name}} · {{links}} · version {{lastModified}} · Guidelines: {{link or "repo ui-ux-guidelines.md"}}
+> Source: {{Figma | Zeplin}} · {{file / project name}} · {{links}} · version {{Figma file version / Zeplin screen version}} · Guidelines: {{link or "repo ui-ux-guidelines.md"}}
 
 ## 1. Screens & frames
 
-| ID | Screen / state | Figma node | Reference image | Satisfies |
-|----|----------------|-----------|-----------------|-----------|
-| D-1 | {{Revenue page — export button}} | `12:345` | `design/12-345.png` | AC-1 |
-| D-2 | {{Export — empty state}} | `12:400` | | AC-3 |
+| ID | Screen / state | Design node (Figma node-id / Zeplin screen) | Link | Satisfies |
+|----|----------------|--------------------------------------------|------|-----------|
+| D-1 | {{Revenue page — export button}} | `12:345` | {{figma.com/design/…?node-id=12-345}} | AC-1 |
+| D-2 | {{Export — empty state}} | `revenue-empty` | {{app.zeplin.io/project/…/screen/…}} | AC-3 |
+
+Assets downloaded to `design/` (Zeplin): {{none | file → layer}}
 
 ## 2. Component mapping
 
-| ID | Figma component / layer | Code component | Variant / props | New? |
+| ID | Design component / layer | Code component | Variant / props | New? |
 |----|------------------------|----------------|-----------------|------|
 | D-1.1 | Button / Primary | `src/components/ui/button` | `variant="primary" size="sm"` | reuse |
 
 ## 3. Token mapping
 
-| Figma value | Where | Token / class |
+| Design value (and its Figma variable / Zeplin token name) | Where | Token / class |
 |-------------|-------|---------------|
 | `#303e4e` fill | primary button | `bg-action` |
 | Source Sans 3 / 600 / 20 | card title | `font-sans font-semibold text-xl` |
@@ -42,7 +44,7 @@ Unmatched values: {{→ Q-n}}
 
 {{any element needing attention}}
 
-## 8. Designer notes (Figma comments)
+## 8. Designer notes (Figma comments / Zeplin annotations)
 
 {{…}}
 

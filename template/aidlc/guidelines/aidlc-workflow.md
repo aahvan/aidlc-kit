@@ -8,7 +8,7 @@ approved the previous one**.
  INCEPTION                         CONSTRUCTION                                  
  ┌──────────────┐  ┌────────────┐  ┌────────────┐  ┌─────────────┐  ┌──────────┐  ┌──────────────┐
  │1 Requirements│─▶│2 UX design │─▶│3 Plan      │─▶│4 Implement  │─▶│5 Test    │─▶│6 Document    │
- │  (Jira MCP)  │  │ (Figma MCP)│  │ + approval │  │ per plan    │  │ vs ACs   │  │ documentation│
+ │  (Jira MCP)  │  │(Figma/Zepl)│  │ + approval │  │ per plan    │  │ vs ACs   │  │ documentation│
  └──────┬───────┘  └─────┬──────┘  └─────┬──────┘  └──────┬──────┘  └────┬─────┘  └──────┬───────┘
      ✋ gate           ✋ gate         ✋ gate           ✋ gate         ✋ gate          ✋ gate
 ```
@@ -16,7 +16,7 @@ approved the previous one**.
 | # | Agent | Input | Artifact (in `aidlc-docs/<KEY>/`) | Template |
 |---|-------|-------|-----------------------------------|----------|
 | 1 | `aidlc-requirements` | Jira key | `01-requirements.md` | `aidlc/templates/requirements.md` |
-| 2 | `aidlc-design` | Figma link(s) from developer | `02-design-spec.md` (+ `design/*.png`) | `aidlc/templates/design-spec.md` |
+| 2 | `aidlc-design` | Figma / Zeplin link(s) from developer | `02-design-spec.md` (+ `design/*` assets) | `aidlc/templates/design-spec.md` |
 | 3 | `aidlc-planner` | 01 + 02 + codebase | `03-implementation-plan.md` | `aidlc/templates/implementation-plan.md` |
 | 4 | `aidlc-developer` | approved 03 | code changes + `04-change-log.md` | `aidlc/templates/change-log.md` |
 | 5 | `aidlc-tester` | 01 ACs + 04 | tests + `05-test-report.md` | `aidlc/templates/test-report.md` |

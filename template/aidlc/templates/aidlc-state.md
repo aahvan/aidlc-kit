@@ -17,11 +17,11 @@
 
 ## Inputs
 
-- Figma: {{links + file version}}
+- Design: {{Figma / Zeplin links + version}}
 - Plan exclusions approved by developer: {{none}}
 
 ## Audit log
 
 | Date | Phase | Event | Detail |
 |------|-------|-------|--------|
-| {{YYYY-MM-DD}} | 1 | Started | Ticket read via Jira MCP |
+| {{YYYY-MM-DD}} | 1 | Started | Ticket read via Atlassian MCP |

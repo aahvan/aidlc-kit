@@ -1,33 +1,40 @@
 {
   // MCP servers for the AIDLC Copilot agents (.github/agents/aidlc-*.agent.md).
-  // Connection settings live in aidlc/config.yml; secrets come from these inputs
-  // (VS Code asks once and stores them securely) or from .env.aidlc.
-  // First run:  npm --prefix aidlc/mcp-servers install
+  // All three are the vendors' own servers. The kit ships no MCP server code.
+  //
+  //   atlassian  Atlassian Rovo MCP Server (remote, OAuth 2.1). Jira Cloud.
+  //              Click Start → sign in to Atlassian in the browser → allow access to your site.
+  //   figma      Figma MCP server (remote, OAuth). Click Start → sign in to Figma.
+  //              Using the Figma desktop app instead? Change the url to http://127.0.0.1:3845/mcp
+  //              (Dev Mode → "Enable desktop MCP server").
+  //   zeplin     Zeplin MCP server (official npm package @zeplin/mcp-server, runs via npx).
+  //              VS Code asks once for a personal access token and stores it securely.
+  //
+  // Keep the server names: the agents reference tools as atlassian/*, figma/*, zeplin/*.
+  // Projects that use only one design tool can delete the other server.
   "inputs": [
-    { "id": "jira-base-url", "type": "promptString", "description": "Jira URL, e.g. https://your-site.atlassian.net" },
-    { "id": "jira-email", "type": "promptString", "description": "Jira account email (Jira Cloud basic auth)" },
-    { "id": "jira-api-token", "type": "promptString", "description": "Jira API token / personal access token", "password": true },
-    { "id": "figma-token", "type": "promptString", "description": "Figma personal access token", "password": true }
+    {
+      "id": "zeplin-token",
+      "type": "promptString",
+      "description": "Zeplin personal access token (Zeplin → Profile → Developer → Personal access tokens)",
+      "password": true
+    }
   ],
   "servers": {
-    "jira": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["${workspaceFolder}/aidlc/mcp-servers/jira/server.js"],
-      "env": {
-        "AIDLC_CONFIG": "${workspaceFolder}/aidlc/config.yml",
-        "JIRA_BASE_URL": "${input:jira-base-url}",
-        "JIRA_EMAIL": "${input:jira-email}",
-        "JIRA_API_TOKEN": "${input:jira-api-token}"
-      }
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
     },
     "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "zeplin": {
       "type": "stdio",
-      "command": "node",
-      "args": ["${workspaceFolder}/aidlc/mcp-servers/figma/server.js"],
+      "command": "npx",
+      "args": ["-y", "@zeplin/mcp-server@latest"],
       "env": {
-        "AIDLC_CONFIG": "${workspaceFolder}/aidlc/config.yml",
-        "FIGMA_ACCESS_TOKEN": "${input:figma-token}"
+        "ZEPLIN_ACCESS_TOKEN": "${input:zeplin-token}"
       }
     }
   }

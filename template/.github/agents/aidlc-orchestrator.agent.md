@@ -8,9 +8,9 @@ handoffs:
     agent: aidlc-requirements
     prompt: "Start Step 1 (requirements analysis) for the ticket above."
     send: false
-  - label: "2 · UX design (Figma)"
+  - label: "2 · UX design (Figma / Zeplin)"
     agent: aidlc-design
-    prompt: "Start Step 2 (UX design) for the ticket above: ask me for the Figma link(s)."
+    prompt: "Start Step 2 (UX design) for the ticket above: ask me for the Figma or Zeplin link(s)."
     send: false
   - label: "3 · Plan & approval"
     agent: aidlc-planner
