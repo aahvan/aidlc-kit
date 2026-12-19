@@ -54,7 +54,7 @@ workflow:
   # Phases that stop and wait for the developer's explicit approval.
   approval_gates: [requirements, design, plan, code, tests, docs]
   commands:
-    test: npm run test:unit
+    test: npm test
     lint: npm run lint
     typecheck: npm run typecheck
   # Branch name the developer agent proposes (never creates without approval).

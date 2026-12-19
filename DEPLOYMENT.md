@@ -226,8 +226,8 @@ where to test them.
 ## 9. Adapt the guidelines to the project
 
 **This is the most important step.** The agents plan, code, test and document exactly as
-`aidlc/guidelines/*.md` describe. The shipped files are samples written for a Next.js + Redux +
-Tailwind app; leaving them as they are in a different stack produces wrong plans.
+`aidlc/guidelines/*.md` describe. The shipped files are samples written for a TypeScript web
+app using Chakra UI v3 (the Robin design system); leaving them as they are in a different stack produces wrong plans.
 
 | File | Used by | Replace with the project's… |
 |------|---------|-----------------------------|

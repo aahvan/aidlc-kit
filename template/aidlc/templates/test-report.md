@@ -17,7 +17,7 @@
 ## 3. Results
 
 - New tests: {{X}} pass / {{Y}} fail
-- Full suite (`npm run test:unit`): {{X}} pass / {{Y}} fail · regressions: {{none}}
+- Full suite (`{{test command}}`): {{X}} pass / {{Y}} fail · regressions: {{none}}
 
 ## 4. Defects
 
@@ -26,7 +26,7 @@
 
 ## 5. Manual checks still needed
 
-1. {{e.g. Open /model/revenue at 375 px in dark mode; Export button visible and labelled}}
+1. {{e.g. Open the page at 375 px in dark mode; Export button visible and labelled}}
 
 ## 6. Untested risks
 

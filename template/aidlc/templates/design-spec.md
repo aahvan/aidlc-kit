@@ -6,8 +6,8 @@
 
 | ID | Screen / state | Design node (Figma node-id / Zeplin screen) | Link | Satisfies |
 |----|----------------|--------------------------------------------|------|-----------|
-| D-1 | {{Revenue page — export button}} | `12:345` | {{figma.com/design/…?node-id=12-345}} | AC-1 |
-| D-2 | {{Export — empty state}} | `revenue-empty` | {{app.zeplin.io/project/…/screen/…}} | AC-3 |
+| D-1 | {{Orders page — export button}} | `12:345` | {{figma.com/design/…?node-id=12-345}} | AC-1 |
+| D-2 | {{Export — empty state}} | `orders-empty` | {{app.zeplin.io/project/…/screen/…}} | AC-3 |
 
 Assets downloaded to `design/` (Zeplin): {{none | file → layer}}
 

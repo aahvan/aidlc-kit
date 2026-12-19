@@ -73,16 +73,17 @@ The Figma MCP server takes the link itself (file key + `node-id`).
 
 1. If a guideline link was given, read it the same way and extract the rules that apply.
 2. **Map design → code** (this is the core of the phase):
-   - Each colour → a token from `@seedup/tokens` (`node_modules/@seedup/tokens/tokens.css`,
-     `src/app/globals.css`), e.g. `bg-action`, `text-ink`, `bg-surface-raised`. Use the
-     variable/token name from Figma or Zeplin to find the match. No match → flag it as `Q-n`
-     (do not invent a colour).
-   - Each text style → the app's typography classes / font tokens.
-   - Spacing/radius → the Tailwind scale and `--space-*` / `--radius-*` tokens; note values
-     that are off-scale (they are usually design slop; ask).
-   - Each design component → an existing component in `src/components/ui`,
-     `src/components/form`, `src/components/common` (search for it; a Code Connect mapping
-     wins). Mark **NEW** only when nothing fits, and say why.
+   - Each colour → a Robin **semantic token** from `src/theme/` (Chakra `semanticTokens`),
+     e.g. `bg.subtle`, `fg.muted`, `border.emphasized`, or a `colorPalette` on the component.
+     Use the variable/token name from Figma or Zeplin to find the match. Primitive shades
+     (`robin.500`) are not allowed in features. No match → flag it as `Q-n` (do not invent a colour).
+   - Each text style → a Robin `textStyle` / `Heading size` / `fontFamily` token.
+   - Spacing/radius → the Robin token scale (`gap="4"`, `rounded="l2"`); note values that are
+     off-scale (they are usually design slop; ask).
+   - Each design component → a **ready** Robin component (check its status on zeroheight) and
+     its recipe variant (`variant`, `size`, `colorPalette`), or a composition in
+     `src/components/ui` / `src/components/common` (a Code Connect mapping wins). Missing
+     variant → **NEW variant**; nothing fits → **NEW**, and say why. Flag deprecated components.
    - Responsive behaviour, dark mode, a11y (labels, focus order, icon-only buttons need
      `aria-label`, contrast), and every interaction state.
 3. Write `aidlc-docs/<KEY>/02-design-spec.md` from `aidlc/templates/design-spec.md`.

@@ -11,13 +11,13 @@
 
 | P | Action | File | What changes | AC / D | Impact |
 |---|--------|------|--------------|--------|--------|
-| P-1 | CREATE | `src/lib/…ts` | {{pure helper …}} | AC-2 | low |
-| P-2 | MODIFY | `src/store/…Slice.ts` | {{thunk + state flag}} | AC-1 | low |
-| P-3 | MODIFY | `src/app/api/…/route.ts` | {{…}} | AC-1 | ⚠ HIGH — {{why}} |
+| P-1 | CREATE | `{{path/to/helper}}` | {{pure helper …}} | AC-2 | low |
+| P-2 | MODIFY | `{{path/to/state}}` | {{action + state flag}} | AC-1 | low |
+| P-3 | MODIFY | `{{path/to/api-route}}` | {{…}} | AC-1 | ⚠ HIGH — {{why}} |
 
 ### Change details
 
-**P-2 — `src/store/…Slice.ts`**
+**P-2 — `{{path/to/state}}`**
 ```ts
 // before
 …

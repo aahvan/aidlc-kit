@@ -40,7 +40,7 @@ plan or write code.
    Keep it to what changes the analysis. Note any Figma (`figma.com`) or Zeplin
    (`app.zeplin.io`, `zpl.io`) links in the description, comments or attachments.
 5. **Explore the codebase** (read/search only) enough to say which area of the app the ticket
-   touches (route, slice, API route, component). Name the existing files; don't plan changes.
+   touches (page, component, state, API, service). Name the existing files; don't plan changes.
 6. **Analyse** and write `aidlc-docs/<KEY>/01-requirements.md` from
    `aidlc/templates/requirements.md`:
    - Business goal and user story in one or two sentences.
@@ -49,7 +49,7 @@ plan or write code.
      If Jira has no ACs, derive candidates, mark them **PROPOSED**, and ask the developer to
      confirm them — proposed ACs block approval.
    - Functional (`FR-n`) and non-functional (`NFR-n`) requirements implied by the ACs and by
-     this app's rules (auth, paywall/entitlements, a11y, dark mode, 375 px layout).
+     this app's rules (auth, permissions, a11y, dark mode, 375 px layout).
    - In scope / out of scope. Assumptions. Dependencies (linked tickets, backend endpoints,
      feature flags). Risks.
    - UI impact: *Yes / No*. If yes, list the screens/states that need a design, and any

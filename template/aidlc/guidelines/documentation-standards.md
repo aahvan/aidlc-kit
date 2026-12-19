@@ -8,7 +8,7 @@ Used by: **aidlc-documenter** (Step 6).
 documentation/
   README.md             ← index: one line per page, grouped by area
   CHANGELOG.md          ← newest first: date · ticket · one line
-  <area>/<feature>.md   ← one page per feature (revenue, billing, auth, personas, platform, …)
+  <area>/<feature>.md   ← one page per feature (e.g. billing, auth, settings, platform)
 ```
 
 `aidlc-docs/<KEY>/` holds the *process* artifacts (requirements, plan, test report);

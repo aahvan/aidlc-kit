@@ -17,14 +17,12 @@
 ```mermaid
 sequenceDiagram
   participant UI as {{Component}}
-  participant S as {{slice}}
-  participant R as /api/{{resource}}
-  participant L as src/lib/{{client}}
+  participant S as {{state / data layer}}
+  participant A as {{API route / controller}}
   participant B as {{service}}
-  UI->>S: dispatch({{thunk}})
-  S->>R: fetch
-  R->>L: forward with user token
-  L->>B: {{METHOD path}}
+  UI->>S: {{action / query}}
+  S->>A: {{METHOD path}}
+  A->>B: {{call}}
 ```
 
 Key files:
@@ -32,7 +30,7 @@ Key files:
 
 ## API contract
 
-`{{METHOD}} /api/{{resource}}` — query/body: {{…}}
+`{{METHOD}} {{path}}` — query/body: {{…}}
 
 | Status | When | Body |
 |--------|------|------|
@@ -41,12 +39,12 @@ Key files:
 
 ## State
 
-{{slice name, state shape, persisted?}}
+{{where the state lives (store, context, server cache), its shape, persisted?}}
 
 ## Configuration & access
 
 - Env vars: {{names only}}
-- Entitlement / plan: {{hasFeature("…") / none}}
+- Access / permissions: {{role, plan or feature flag required / none}}
 
 ## UI
 
@@ -54,7 +52,7 @@ Design: {{Figma / Zeplin link}} · Components: {{…}} · Tokens: {{…}} · A11
 
 ## Testing
 
-- Run: `npm run test:unit` (`tests/{{feature}}.test.js`)
+- Run: {{command to run this feature's tests}} (`{{test file}}`)
 - Covered: {{ACs}} · Manual checks: {{…}}
 
 ## Operations

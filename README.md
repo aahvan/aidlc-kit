@@ -78,7 +78,7 @@ when `jira.allow_write: true`).
 
 1. **`aidlc/config.yml`:** set `jira.site`, the AC custom field, allowed projects, Figma files /
    Zeplin projects, `design.tools`, and `workflow.commands` (this project's test/lint/typecheck commands).
-2. **`aidlc/guidelines/*.md`:** these are samples written for a Next.js + Redux + Tailwind app.
+2. **`aidlc/guidelines/*.md`:** these are samples written for a TypeScript web app using Chakra UI v3 (the Robin design system).
    Rewrite them for the target project's stack, folder structure, design tokens and test runner.
    The agents follow whatever these files say.
 3. **Sign in:** open `.vscode/mcp.json` and click **Start** on `atlassian` and `figma` (browser

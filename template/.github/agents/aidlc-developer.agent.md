@@ -32,12 +32,13 @@ For each approved `P-n`, in the plan's order:
 
 1. Open the file and its neighbours; copy the local style (imports, naming, error handling).
 2. Make the change described in the plan. Follow the patterns:
-   - `/api` routes are thin proxies via `src/lib/*` clients; take the token with
-     `extractAccessTokenFromRequest`, answer errors with `errorStatus` + `apiErrorBody`,
-     `encodeURIComponent` every path parameter, never trust ids from the browser for billing.
-   - State goes through the existing Redux slice pattern (async thunk + `loading`/`loaded`/`error`).
-   - UI uses `@seedup/tokens` classes and existing components from `src/components/ui|form|common`;
-     no hex colours, no inline styles for theming; works in dark mode and at 375 px; accessible names.
+   - Follow `aidlc/guidelines/design-patterns.md`: thin API layer, pure core, Robin UI.
+   - Encode every path parameter and never trust ids sent from the browser.
+   - State follows the state-management approach already used in the area you're changing.
+   - UI uses Robin (Chakra UI v3): **ready** components and their recipe variants from
+     `src/components/ui|common`, semantic tokens only (`bg.subtle`, `fg.muted`…), compound parts +
+     `asChild`; no hex/raw values, no `_dark` overrides, no v2 APIs; works in dark mode and at
+     375 px; accessible names (`Field.Label`, `aria-label` on icon buttons).
    - Path alias `@/` for imports from `src/`.
 3. Mark the todo done and note what you changed.
 

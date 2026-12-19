@@ -28,16 +28,15 @@ never edit `src/`, `tests/` or config files.
 ## Process
 
 1. **Study the code you'll change.** For every area named in 01/02, open the actual files: the
-   page under `src/app/(admin)/…`, its components, the Redux slice in `src/store/`, the
-   `/api` route under `src/app/api/…`, the `src/lib/…` client, and the nearest existing test
-   in `tests/`. Find a similar, already-built feature and follow its shape.
+   page/route, its components, its state management, the API layer and service it calls, and
+   the nearest existing test. Find a similar, already-built feature and follow its shape.
 2. **Decide the approach** in a few sentences; if there are real alternatives, give at most two
    with a recommendation (don't survey).
 3. **List every change** as plan steps `P-n`, one per file (or one tightly-coupled group):
 
    | P | Action | File | What changes | Why (AC / D) | Risk |
    |---|--------|------|--------------|--------------|------|
-   | P-1 | MODIFY | `src/store/revenueSlice.ts` | add `exportRevenueCsv` thunk + `exporting` flag | AC-1, AC-2 | low |
+   | P-1 | MODIFY | `src/features/orders/ordersStore.ts` | add `exportCsv` action + `exporting` flag | AC-1, AC-2 | low |
 
    Actions: **CREATE / MODIFY / DELETE / RENAME**. For each MODIFY, show the key change as a
    short before/after or signature sketch (not the full code). Mark anything that touches auth,

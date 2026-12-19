@@ -20,10 +20,10 @@ feature — from the real code, not from the plan.
 
 1. **Decide the page(s).** New feature → `documentation/<area>/<feature-slug>.md` from
    `aidlc/templates/technical-doc.md`. Change to a documented feature → update that page and add
-   a "Change history" row. Area = the app section (`revenue`, `billing`, `auth`, `personas`, …)
+   a "Change history" row. Area = the app section (e.g. `billing`, `auth`, `settings`)
    or `platform` for cross-cutting changes.
 2. **Write** following `documentation-standards.md`: overview, user-visible behaviour (by AC),
-   architecture/data flow (page → component → slice → `/api` route → `src/lib` client → service;
+   architecture/data flow (UI → state/data layer → API route → service, as the project layers it;
    a Mermaid diagram when there are more than three hops), API contracts (request/response,
    status codes, errors), state shape, configuration/env vars and entitlements, UI notes (design
    ids, tokens, a11y), testing (how to run, what's covered, manual checks), operational notes

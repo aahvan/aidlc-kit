@@ -4,7 +4,7 @@
 
 | P | File | Status | Summary |
 |---|------|--------|---------|
-| P-1 | `src/lib/…ts` | DONE | {{…}} |
+| P-1 | `{{path}}` | DONE | {{…}} |
 | P-4 | `…` | SKIPPED (excluded by developer) | |
 
 ## Follow-on edits not in the plan
@@ -19,8 +19,8 @@
 
 | Command | Result |
 |---------|--------|
-| `npm run lint` | {{pass / N errors (pre-existing: …)}} |
-| `npm run typecheck` | {{pass}} |
-| `npm run test:unit` | {{X pass, Y fail (pre-existing: …)}} |
+| `{{lint command}}` | {{pass / N errors (pre-existing: …)}} |
+| `{{typecheck command}}` | {{pass}} |
+| `{{test command}}` | {{X pass, Y fail (pre-existing: …)}} |
 
 Review the diff with `git diff`.

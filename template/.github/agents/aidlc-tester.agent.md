@@ -30,15 +30,15 @@ honestly when one isn't.
 
 1. **Design test cases.** For every `AC-n` write at least one `T-n`: the happy path, plus the
    edge/negative cases the AC implies (empty data, errors from the backend, unauthorised,
-   paywalled, invalid input). Also cover `FR`/`NFR` items that are testable (a11y attributes,
+   no access, invalid input). Also cover `FR`/`NFR` items that are testable (a11y attributes,
    tokens instead of hex).
-2. **Write the tests** following `testing-standards.md`: `node:test` + `node:assert/strict`,
-   files `tests/<feature>.test.js`, pure logic imported from `src/**/*.ts` (the runner strips
-   types), source assertions for wiring/markup where behaviour can't be executed without a
-   browser. Put the AC id in every test name: `test("AC-2: file is named revenue-<date>.csv", …)`.
+2. **Write the tests** following `testing-standards.md`: the project's runner, file naming and
+   location; pure logic tested directly; components queried by role/label (source assertions
+   only where rendering isn't available). Put the AC id in every test name:
+   `test("AC-2: file is named export-<date>.csv", …)`.
    No network, no real credentials, no sleeps.
-3. **Run** `workflow.commands.test` from `aidlc/config.yml` (or just your file:
-   `node --experimental-strip-types --no-warnings --test tests/<feature>.test.js`).
+3. **Run** `workflow.commands.test` from `aidlc/config.yml` (or just your file, using the
+   runner's single-file option).
 4. **Triage failures.** Test wrong → fix the test. Code wrong → do **not** change `src/`;
    record a defect (which AC, expected vs actual, file:line) and offer the
    "Defects found → back to Step 4" handoff.

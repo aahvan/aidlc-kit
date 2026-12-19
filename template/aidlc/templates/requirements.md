@@ -29,9 +29,9 @@
 
 | Area | Files |
 |------|-------|
-| Page | `src/app/(admin)/…` |
-| State | `src/store/…Slice.ts` |
-| API | `src/app/api/…/route.ts` → `src/lib/…` → {{service}} |
+| Page / screen | `{{path}}` |
+| State | `{{path}}` |
+| API | `{{route / controller}}` → {{service}} |
 
 ## 6. UI impact
 
